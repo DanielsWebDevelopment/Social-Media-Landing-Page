@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const EXPIRED_SESSIONS_FILE = path.join(__dirname, 'expired-sessions.json');
+const EXPIRED_SESSIONS_FILE = path.join(__dirname, 'Expired-Sessions.json');
 
 function loadExpiredSessions() {
     try {

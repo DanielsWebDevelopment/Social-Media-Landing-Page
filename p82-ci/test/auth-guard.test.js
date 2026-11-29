@@ -34,5 +34,14 @@ run('authorization', __filename, [
             const granted = canAccess({ role: 'guest' }, 'reports:read');
             return { pass: !granted, expected: 'denied', received: access(granted) };
         }
+    },
+    {
+        name: 'auditor can read the settings audit log',
+        source,
+        sourceLine: 'function canAccess',
+        run: () => {
+            const granted = canAccess({ role: 'auditor' }, 'settings:audit');
+            return { pass: granted, expected: 'granted', received: access(granted) };
+        }
     }
 ]);
