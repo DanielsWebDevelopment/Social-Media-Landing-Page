@@ -17,4 +17,4 @@ Defaults live in `config/defaults.json`:
 
 ## Tests
 
-Run `npm test` in this folder, or `node test/session-service.test.js`.
+Run `npm test` in this folder (Node's built-in test runner).
