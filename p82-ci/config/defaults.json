@@ -1,4 +1,4 @@
 {
-  "sessionTtlSeconds": 3600,
+  "sessionTtl": 3600,
   "refreshWindow": 300
 }
