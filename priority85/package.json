@@ -1,0 +1,7 @@
+{
+    "name": "priority85-workflow-fixture",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": { "test": "node --test test/provider.test.js" }
+}
