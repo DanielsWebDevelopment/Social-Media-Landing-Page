@@ -1,0 +1,9 @@
+{
+  "name": "p82-ci-fixture",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Inert Priority 82 remote-verification acceptance fixture.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

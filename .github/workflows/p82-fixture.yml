@@ -1,0 +1,95 @@
+name: P82 Fixture CI
+
+# Inert Priority 82 acceptance fixture. Runs only for pull requests that touch p82-ci/.
+on:
+  pull_request:
+    paths:
+      - 'p82-ci/**'
+      - '.github/workflows/p82-fixture.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check sources
+        run: node p82-ci/scripts/build.js
+
+  unit-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 20
+          - os: windows-latest
+            node: 22
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run session tests
+        run: node p82-ci/test/session-service.test.js
+
+  security-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run authorization tests
+        run: node p82-ci/test/auth-guard.test.js
+
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate documentation examples
+        run: node p82-ci/scripts/docs-check.js
+
+  legacy-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Legacy smoke
+        run: node p82-ci/legacy/smoke.js
+
+  integration-slow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Slow integration
+        run: node p82-ci/scripts/slow.js
+
+  dependency-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install fixture dependencies
+        run: node p82-ci/scripts/deps.js
+
+  external-quality:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish external quality status
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node p82-ci/scripts/quality-status.js
