@@ -15,7 +15,7 @@ function loadExpiredSessions() {
 
 function refresh(sessionId) {
     if (loadExpiredSessions().has(sessionId)) {
-        return { status: 401, reason: 'session expired' };
+        return { status: 403, reason: 'session expired' };
     }
     return { status: 200, sessionId };
 }
